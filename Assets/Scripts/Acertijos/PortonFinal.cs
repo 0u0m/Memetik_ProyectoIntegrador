@@ -81,12 +81,14 @@ void Awake()
     {
         if (Abierto) return;
         Abierto = true;
+        GestorSonido.Final();
         StartCoroutine(Abrir());
     }
 
     IEnumerator Encender(int i)
     {
         if (i >= mats.Count || mats[i] == null) yield break;
+        GestorSonido.Efecto("circulo_encender");
         float t = 0f;
         while (t < 1f) { t += Time.deltaTime / 0.8f; mats[i].SetFloat("_Encendido", Mathf.SmoothStep(0, 1, t)); yield return null; }
         mats[i].SetFloat("_Encendido", 1f);

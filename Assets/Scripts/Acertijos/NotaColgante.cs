@@ -53,6 +53,7 @@ public class NotaColgante : MonoBehaviour
     {
         if (Liberada) return;
         Liberada = true;
+        GestorSonido.Efecto("tablero_resuelto");
         StartCoroutine(Caer());
     }
 
@@ -122,6 +123,7 @@ public class NotaColgante : MonoBehaviour
             if (mostrarAviso && EntradaJugador.Interactuar)
             {
                 leyendo = true; mostrarAviso = false;
+                GestorSonido.Efecto("nota_recoger");
                 UIJuego.ocupadoPor = this;
                 jugador.bloqueado = true;
             }
@@ -130,6 +132,7 @@ public class NotaColgante : MonoBehaviour
         {
             leyendo = false;
             Recogida = true;
+            GestorSonido.Efecto("nota_recoger", 0.7f, 0.1f);
             if (ProgresoNotas.Instancia != null) ProgresoNotas.Instancia.NotaRecogida();
             UIJuego.ocupadoPor = null;
             jugador.bloqueado = false;

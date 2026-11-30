@@ -148,6 +148,7 @@ public class AcertijoTablero : MonoBehaviour
     void Entrar()
     {
         activo = true; mostrarAviso = false;
+        GestorSonido.Efecto("tablero_activar", 0.8f);
         UIJuego.ocupadoPor = this;
         jugador.bloqueado = true;
         jugador.vistaForzada = vista;
@@ -171,8 +172,8 @@ public class AcertijoTablero : MonoBehaviour
         var sig = ultimo + dir;
         if (sig.x < 0 || sig.y < 0 || sig.x > columnas || sig.y > filas) return;
         if (Roto(ultimo, sig)) return; // tramo cortado
-        if (camino.Count >= 2 && sig == camino[camino.Count - 2]) camino.RemoveAt(camino.Count - 1); // regresar
-        else if (!camino.Contains(sig)) camino.Add(sig);
+        if (camino.Count >= 2 && sig == camino[camino.Count - 2]) { camino.RemoveAt(camino.Count - 1); GestorSonido.EfectoAlAzar(0.45f, 0.08f, "tablero_trazo_1", "tablero_trazo_2"); } // regresar
+        else if (!camino.Contains(sig)) { camino.Add(sig); GestorSonido.EfectoAlAzar(0.55f, 0.08f, "tablero_trazo_1", "tablero_trazo_2"); }
         Dibujar();
     }
 
@@ -186,6 +187,7 @@ public class AcertijoTablero : MonoBehaviour
 
     IEnumerator Exito()
     {
+        GestorSonido.Efecto("tablero_correcto");
         bloqueadoAnim = true;
         Resuelto = true;
         for (int i = 0; i < 6; i++) { colorLinea = i % 2 == 0 ? lineaBien : linea; Dibujar(); yield return new WaitForSeconds(0.12f); }
@@ -198,6 +200,7 @@ public class AcertijoTablero : MonoBehaviour
 
     IEnumerator Fallo()
     {
+        GestorSonido.Efecto("tablero_error");
         bloqueadoAnim = true;
         colorLinea = lineaMal; Dibujar();
         yield return new WaitForSeconds(0.7f);

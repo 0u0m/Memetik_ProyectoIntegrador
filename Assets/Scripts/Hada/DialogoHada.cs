@@ -47,6 +47,7 @@ public class DialogoHada : MonoBehaviour
         frameInicio = Time.frameCount;
         UIJuego.ocupadoPor = this;
         if (jugador != null) jugador.bloqueado = true;
+        GestorSonido.Efecto("hada_aparece", 0.8f);
     }
 
     void Terminar()

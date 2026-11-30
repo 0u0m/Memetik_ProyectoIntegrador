@@ -108,10 +108,10 @@ public class PanelPalabra : MonoBehaviour
 
     void Escribir(string letra)
     {
-        if (escrito.Length < Mathf.Max(palabraSecreta.Length, 12)) escrito += letra;
+        if (escrito.Length < Mathf.Max(palabraSecreta.Length, 12)) { escrito += letra; GestorSonido.Efecto("panel_tecla", 0.6f, 0.08f); }
     }
 
-    void Borrar() { if (escrito.Length > 0) escrito = escrito.Substring(0, escrito.Length - 1); }
+    void Borrar() { if (escrito.Length > 0) { escrito = escrito.Substring(0, escrito.Length - 1); GestorSonido.Efecto("panel_tecla", 0.45f, 0.08f); } }
 
     void Comprobar()
     {
@@ -119,11 +119,13 @@ public class PanelPalabra : MonoBehaviour
         {
             Salir();
             Mensaje("¡La reja se abre!");
+            GestorSonido.Efecto("panel_correcto");
             if (porton != null) porton.AbrirPorton();
         }
         else
         {
             Mensaje("No es la palabra correcta");
+            GestorSonido.Efecto("tablero_error");
             escrito = "";
         }
     }
