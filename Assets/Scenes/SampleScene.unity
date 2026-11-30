@@ -283255,6 +283255,7 @@ MonoBehaviour:
   duracionApertura: 2.5
   signoIzq: -1
   signoDer: 1
+  shaderCirculo: {fileID: 4800000, guid: 2cc25f5b8fcdc83459a6317a96ebaeec, type: 3}
   portal: {fileID: 1009167727}
   luzPortal: {fileID: 1863480437}
 --- !u!64 &905710376
