@@ -32,14 +32,14 @@ Material:
     - _Multiplicador: 2.4
     - _PosA: 0.4971
     - _PosB: 0.8647
-    - _RimAmount: 0.15
+    - _RimAmount: 0.45
     - _RimPower: 4
     - _Steps: 2
     - _Suavidad: 0.03
     m_Colors:
     - _ColorA: {r: 0.3962264, g: 0.1971787, b: 0.16634032, a: 1}
     - _ColorB: {r: 1, g: 1, b: 1, a: 1}
-    - _RimColor: {r: 1, g: 0.95, b: 0.85, a: 1}
+    - _RimColor: {r: 0.45, g: 0.6, b: 1, a: 1}
     - _SatIn: {r: 0.06, g: 1.33, b: -2.95, a: 0}
     - _ShadowTint: {r: 0.66, g: 0.6, b: 0.76, a: 1}
   m_BuildTextureStacks: []

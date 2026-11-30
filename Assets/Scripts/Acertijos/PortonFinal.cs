@@ -68,7 +68,10 @@ void Awake()
     public void NotaRecogida(int totalRecogidas)
     {
         int meta = Mathf.Min(totalRecogidas, circulos.Count);
-        while (encendidos < meta) StartCoroutine(Encender(encendidos++));
+        // esperar a que la camara ya muestre el arco (despues del fundido a negro)
+        var cn = FindFirstObjectByType<CamaraNota>();
+        float retraso = (cn != null && cn.isActiveAndEnabled) ? cn.TiempoHastaVerArco + 0.3f : 0f;
+        while (encendidos < meta) StartCoroutine(EncenderLuego(encendidos++, retraso));
     }
 
     public bool Abierto { get; private set; }
@@ -103,5 +106,12 @@ void Awake()
             if (luzPortal != null) luzPortal.intensity = Mathf.Lerp(0f, 12f, e);
             yield return null;
         }
+    }
+
+
+IEnumerator EncenderLuego(int i, float retraso)
+    {
+        if (retraso > 0f) yield return new WaitForSeconds(retraso);
+        yield return Encender(i);
     }
 }

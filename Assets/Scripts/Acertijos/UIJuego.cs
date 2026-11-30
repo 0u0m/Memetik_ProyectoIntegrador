@@ -4,7 +4,8 @@ using UnityEngine;
 // Es provisional: despues se puede cambiar por una UI con el estilo del juego.
 public static class UIJuego
 {
-    static GUIStyle aviso, ayuda, panelTitulo, panelTexto;
+    static GUIStyle aviso, ayuda, panelTitulo, panelTexto, dialogoNombre, dialogoTexto, dialogoSeguir;
+    static Texture2D fondoDialogo;
     static Texture2D fondo;
 
     // Solo un objeto a la vez puede "tomar" el control (tablero, nota...)
@@ -19,8 +20,15 @@ public static class UIJuego
         ayuda = new GUIStyle(aviso) { fontSize = 16, fontStyle = FontStyle.Normal };
         ayuda.normal.textColor = new Color(0.85f, 0.9f, 1f);
         panelTitulo = new GUIStyle(aviso) { fontSize = 26, alignment = TextAnchor.UpperCenter };
-        panelTexto = new GUIStyle(GUI.skin.label) { fontSize = 20, wordWrap = true, alignment = TextAnchor.UpperLeft };
+        panelTexto = new GUIStyle(GUI.skin.label) { fontSize = 20, wordWrap = true, alignment = TextAnchor.UpperLeft, richText = true };
         panelTexto.normal.textColor = new Color(0.95f, 0.92f, 0.85f);
+        // dialogo del hada
+        fondoDialogo = new Texture2D(1, 1); fondoDialogo.SetPixel(0, 0, new Color(0.03f, 0.05f, 0.12f, 0.88f)); fondoDialogo.Apply();
+        dialogoNombre = new GUIStyle(aviso) { fontSize = 22, alignment = TextAnchor.MiddleLeft };
+        dialogoNombre.normal.textColor = new Color(0.55f, 0.82f, 1f);
+        dialogoTexto = new GUIStyle(GUI.skin.label) { fontSize = 22, wordWrap = true, alignment = TextAnchor.UpperLeft, richText = true };
+        dialogoTexto.normal.textColor = new Color(0.95f, 0.95f, 1f);
+        dialogoSeguir = new GUIStyle(ayuda) { fontSize = 15, alignment = TextAnchor.LowerRight };
     }
 
     public static void Aviso(string texto)
@@ -47,5 +55,19 @@ public static class UIJuego
         GUI.DrawTexture(r, fondo);
         GUI.Label(new Rect(r.x, r.y + 24, r.width, 40), titulo, panelTitulo);
         GUI.Label(new Rect(r.x + 40, r.y + 84, r.width - 80, r.height - 110), texto, panelTexto);
+    }
+
+
+/// <summary>Cuadro de dialogo abajo de la pantalla (nombre + texto + indicacion para seguir).</summary>
+    public static void Dialogo(string nombre, string texto, string seguir)
+    {
+        Estilos();
+        float w = Mathf.Min(900, Screen.width - 60), h = 170;
+        var r = new Rect((Screen.width - w) * 0.5f, Screen.height - h - 30, w, h);
+        GUI.DrawTexture(r, fondoDialogo);
+        GUI.Label(new Rect(r.x + 28, r.y + 12, r.width - 56, 32), nombre, dialogoNombre);
+        GUI.Label(new Rect(r.x + 28, r.y + 50, r.width - 56, r.height - 80), texto, dialogoTexto);
+        if (!string.IsNullOrEmpty(seguir))
+            GUI.Label(new Rect(r.x + 28, r.y + r.height - 34, r.width - 56, 26), seguir, dialogoSeguir);
     }
 }

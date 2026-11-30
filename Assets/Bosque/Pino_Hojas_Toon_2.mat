@@ -25,12 +25,12 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _RimAmount: 0.25
+    - _RimAmount: 0.45
     - _RimPower: 4
     - _Steps: 2
     m_Colors:
     - _BaseColor: {r: 0.26, g: 0.55, b: 0.3, a: 1}
-    - _RimColor: {r: 0.65, g: 0.9, b: 0.55, a: 1}
+    - _RimColor: {r: 0.45, g: 0.6, b: 1, a: 1}
     - _ShadowColor: {r: 0.09, g: 0.24, b: 0.22, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
