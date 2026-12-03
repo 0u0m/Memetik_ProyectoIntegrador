@@ -47,20 +47,53 @@ public class HadaFuego : MonoBehaviour
     /// <summary>Mueve el punto alrededor del cual flota (para cuando siga al jugador).</summary>
     public void IrA(Vector3 nuevaBase) { posBase = nuevaBase; }
 
+    // --- guiar (lo usa PistaHada) ---
+    Vector3 guiaDestino;
+    float guiaHasta = -1f;
+    public bool Guiando => Time.time < guiaHasta;
+    /// <summary>Vuela hacia 'destino' (por delante del jugador) durante unos segundos.</summary>
+    public void Guiar(Vector3 destino, float duracion) { guiaDestino = destino; guiaHasta = Time.time + duracion; }
+    public void DejarDeGuiar() { guiaHasta = -1f; }
+
+    // velocidad del jugador, para adelantarse a donde camina
+    Vector3 velJugador, posJugadorAntes;
+    bool hayPosAntes;
+
     void Update()
     {
         if (seguirJugador && jugador != null)
         {
-            // Se acomoda respecto a hacia donde mira la camara, para quedar siempre a la vista.
-            // Mientras usas un tablero se queda donde esta (para no tapar el acertijo).
-            // Mientras usas un tablero o mientras la camara viaja a los circulos, se queda donde esta (junto a ti)
-            bool enTablero = (jugadorDoom != null && jugadorDoom.vistaForzada != null) || CamaraNota.EnAnimacion;
+            float dt = Mathf.Max(Time.deltaTime, 0.0001f);
+            if (hayPosAntes)
+            {
+                Vector3 v = (jugador.position - posJugadorAntes) / dt; v.y = 0f;
+                if (v.magnitude > 40f) v = Vector3.zero;          // teletransporte: ignorar
+                velJugador = Vector3.Lerp(velJugador, v, 0.15f);
+            }
+            posJugadorAntes = jugador.position; hayPosAntes = true;
+
+            // Se queda quieta junto a ti mientras: usas un tablero, la camara viaja a los circulos
+            // o la camara mira caer una nota (si siguiera a la camara se columpiaria).
+            bool quieta = (jugadorDoom != null && (jugadorDoom.vistaForzada != null || jugadorDoom.mirarA != null))
+                          || CamaraNota.EnAnimacion;
             Transform cam = jugadorDoom != null ? jugadorDoom.camara : null;
-            if (!enTablero)
+            if (!quieta)
             {
                 Vector3 objetivo;
-                if (cam != null) objetivo = cam.position + cam.forward * adelante + cam.right * lado + cam.up * (altura - jugadorDoom.alturaOjos);
+                if (Guiando)
+                {
+                    // por delante del jugador, en direccion a lo que falta
+                    Vector3 dir = guiaDestino - jugador.position; dir.y = 0f;
+                    float dist = dir.magnitude;
+                    if (dist < 25f) guiaHasta = -1f;               // ya llegaste
+                    objetivo = jugador.position + dir.normalized * Mathf.Min(22f, dist * 0.6f) + Vector3.up * altura;
+                }
+                else if (cam != null) objetivo = cam.position + cam.forward * adelante + cam.right * lado + cam.up * (altura - jugadorDoom.alturaOjos);
                 else objetivo = jugador.position + jugador.forward * adelante + jugador.right * lado + Vector3.up * altura;
+
+                // compensar el retraso: apuntar a donde vas a estar, asi no se queda atras al caminar
+                objetivo += velJugador * retraso;
+
                 // que no se meta en el suelo
                 var terreno = Terrain.activeTerrain;
                 if (terreno != null)
@@ -68,7 +101,7 @@ public class HadaFuego : MonoBehaviour
                     float suelo = terreno.SampleHeight(objetivo) + terreno.transform.position.y;
                     objetivo.y = Mathf.Max(objetivo.y, suelo + 2f);
                 }
-                posBase = Vector3.SmoothDamp(posBase, objetivo, ref velSeguir, retraso);
+                posBase = Vector3.SmoothDamp(posBase, objetivo, ref velSeguir, Guiando ? retraso * 1.6f : retraso);
             }
         }
 

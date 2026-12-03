@@ -65,6 +65,7 @@ public class AcertijoTablero : MonoBehaviour
 
     // estado
     public bool Resuelto { get; private set; }
+
     readonly List<Vector2Int> camino = new List<Vector2Int>();
     bool activo, bloqueadoAnim;
     Color colorLinea;
@@ -211,9 +212,9 @@ public class AcertijoTablero : MonoBehaviour
 
     void OnGUI()
     {
-        if (mostrarAviso) UIJuego.Aviso("Presiona  E  para usar el tablero");
+        if (mostrarAviso) UIJuego.Aviso("Presiona  A  para usar el tablero");
         if (activo && !bloqueadoAnim)
-            UIJuego.Ayuda("W A S D: mover la linea    E o empujar hacia la salida: comprobar    X: salir");
+            UIJuego.Ayuda("Joystick: mover la línea     A: comprobar     B: salir");
     }
 
     // ===================== dibujo =====================
@@ -261,6 +262,8 @@ public class AcertijoTablero : MonoBehaviour
         // cuadros de colores (en el centro de cada celda)
         foreach (var c in cuadrosOscuros) Cuadro(CentroCelda(c), celda * 0.34f, colorOscuro);
         foreach (var c in cuadrosClaros) Cuadro(CentroCelda(c), celda * 0.34f, colorClaro);
+
+
 
         // aplicar orientacion
         var salidaPx = new Color32[px.Length];

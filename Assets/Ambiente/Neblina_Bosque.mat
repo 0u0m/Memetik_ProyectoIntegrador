@@ -27,7 +27,7 @@ Material:
     m_Floats:
     - _Altura: 80
     - _Bandas: 4
-    - _Densidad: 0.016
+    - _Densidad: 0.020000001
     - _DensidadPueblo: 0.6
     - _DistanciaMax: 500
     - _Escala: 0.012

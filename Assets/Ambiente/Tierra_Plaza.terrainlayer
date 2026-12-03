@@ -7,10 +7,10 @@ TerrainLayer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Tierra_Plaza
-  m_DiffuseTexture: {fileID: 2800000, guid: ca24f5a681819c04bbdb35e2cccb8501, type: 3}
+  m_DiffuseTexture: {fileID: 2800000, guid: c9d6f9c28f2edaf49a10c9ebbd0ddc9f, type: 3}
   m_NormalMapTexture: {fileID: 0}
   m_MaskMapTexture: {fileID: 0}
-  m_TileSize: {x: 30, y: 30}
+  m_TileSize: {x: 18, y: 18}
   m_TileOffset: {x: 0, y: 0}
   m_Specular: {r: 0, g: 0, b: 0, a: 0}
   m_Metallic: 0

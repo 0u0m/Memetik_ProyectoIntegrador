@@ -92,7 +92,7 @@ public class PortalFin : MonoBehaviour
         if (!puedeSeguir) return;
         if (EntradaJugador.Interactuar)
         {
-            AudioListener.volume = 1f;
+            AudioListener.volume = OpcionesJuego.Volumen;
             Terminado = false;
             UIJuego.ocupadoPor = null;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
@@ -129,7 +129,7 @@ public class PortalFin : MonoBehaviour
         if (puedeSeguir)
         {
             GUI.color = new Color(1, 1, 1, 0.55f + 0.35f * Mathf.Sin(Time.unscaledTime * 3f));
-            GUI.Label(new Rect(0, h * 0.80f, Screen.width, h * 0.06f), "E  volver a jugar        Esc  salir", chico);
+            GUI.Label(new Rect(0, h * 0.80f, Screen.width, h * 0.06f), "A  volver a jugar        B  salir", chico);
         }
         GUI.color = Color.white;
     }

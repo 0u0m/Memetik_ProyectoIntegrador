@@ -55,7 +55,7 @@ public class PanelPalabra : MonoBehaviour
         var ard = ControlArduino.Instancia;
 
         // salir
-        if ((kb != null && kb.escapeKey.wasPressedThisFrame) || (ard != null && ard.BotonBajado(2))) { Salir(); return; }
+        if ((kb != null && kb.escapeKey.wasPressedThisFrame) || (ard != null && ard.BotonBajado(1))) { Salir(); return; }   // B = regresar
 
         // teclado: escribir directo
         if (kb != null)

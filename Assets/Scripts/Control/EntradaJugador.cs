@@ -8,9 +8,9 @@ using UnityEngine.InputSystem;
 //  Avanzar/retro   Joystick Y   W / S  o  flechas arriba/abajo
 //  Girar           Joystick X   A / D  o  flechas izq/der
 //  Interactuar     Boton A      E  o  Espacio
-//  Notas           Boton B      Q  o  Tab
-//  Cancelar        Boton C      X  o  Retroceso
-//  Pausa           Boton D      P
+//  Cancelar/atras  Boton B      X  o  Retroceso
+//  Diario (notas)  Boton C      Q  o  Tab
+//  Pausa (menu)    Boton D      P  o  Esc
 public static class EntradaJugador
 {
     static ControlArduino A => ControlArduino.Instancia;
@@ -39,9 +39,9 @@ public static class EntradaJugador
     }
 
     public static bool Interactuar => (A != null && A.BotonBajado(0)) || TeclaBajada(Key.E) || TeclaBajada(Key.Space);
-    public static bool Notas => (A != null && A.BotonBajado(1)) || TeclaBajada(Key.Q) || TeclaBajada(Key.Tab);
-    public static bool Cancelar => (A != null && A.BotonBajado(2)) || TeclaBajada(Key.X) || TeclaBajada(Key.Backspace);
-    public static bool Pausa => (A != null && A.BotonBajado(3)) || TeclaBajada(Key.P);
+    public static bool Notas => (A != null && A.BotonBajado(2)) || TeclaBajada(Key.Q) || TeclaBajada(Key.Tab);
+    public static bool Cancelar => (A != null && A.BotonBajado(1)) || TeclaBajada(Key.X) || TeclaBajada(Key.Backspace);
+    public static bool Pausa => (A != null && A.BotonBajado(3)) || TeclaBajada(Key.P) || TeclaBajada(Key.Escape);
 
     // Para los acertijos: direccion "recien empujada" del joystick/teclas (mover la linea de punto en punto)
     static Vector2Int ultimaDir;

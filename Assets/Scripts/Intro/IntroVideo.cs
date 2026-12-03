@@ -102,10 +102,10 @@ public class IntroVideo : MonoBehaviour
     {
         for (float t = 0; t < dur; t += Time.deltaTime)
         {
-            AudioListener.volume = t / dur;
+            AudioListener.volume = t / dur * OpcionesJuego.Volumen;
             yield return null;
         }
-        AudioListener.volume = 1f;
+        AudioListener.volume = OpcionesJuego.Volumen;
     }
 
     void Update()
@@ -118,7 +118,7 @@ public class IntroVideo : MonoBehaviour
     {
         EnIntro = false;
         apertura = 1f;
-        AudioListener.volume = 1f;
+        AudioListener.volume = OpcionesJuego.Volumen;
         if (UIJuego.ocupadoPor == this) UIJuego.ocupadoPor = null;
         if (jugador != null) jugador.bloqueado = false;   // DialogoHada lo vuelve a bloquear al hablar
         if (rt != null) rt.Release();
@@ -127,7 +127,7 @@ public class IntroVideo : MonoBehaviour
 
     void OnDisable()
     {
-        if (EnIntro) { EnIntro = false; AudioListener.volume = 1f; }
+        if (EnIntro) { EnIntro = false; AudioListener.volume = OpcionesJuego.Volumen; }
     }
 
     void OnGUI()
