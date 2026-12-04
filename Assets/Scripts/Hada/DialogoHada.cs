@@ -108,6 +108,9 @@ public class DialogoHada : MonoBehaviour
     IEnumerator Start()
     {
         jugador = FindFirstObjectByType<JugadorDoom>();
+        // si primero habla Jules, Nix no se ve hasta que llega volando
+        if (hada == null) hada = GetComponent<HadaFuego>();
+        if (TotalLineas > 0 && EsProta(0)) MostrarHada(false);
         yield return new WaitForSeconds(esperaInicial);
         // esperar a que nada mas tenga el control (por si acaso)
         while (UIJuego.ocupadoPor != null) yield return null;

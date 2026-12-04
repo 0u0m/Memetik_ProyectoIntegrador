@@ -127,6 +127,10 @@ public class PistaHada : MonoBehaviour
             }
             else
             {
+                // la nota la guarda el teatro de sombras
+                AcertijoSombra sombra = null;
+                foreach (var s in FindObjectsByType<AcertijoSombra>(FindObjectsSortMode.None)) if (s.nota == n && !s.Resuelto) sombra = s;
+                if (sombra != null) { Probar(Centro(sombra), "Esas piezas viejas junto al farol esconden algo... mira su sombra."); continue; }
                 // la nota sigue en su jaula: llevarte al tablero que la libera
                 AcertijoTablero tab = null; float dt = float.MaxValue; Vector3 cn = Centro(n);
                 foreach (var t in tableros)
