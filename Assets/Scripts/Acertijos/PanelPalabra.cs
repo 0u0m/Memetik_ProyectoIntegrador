@@ -125,7 +125,7 @@ public class PanelPalabra : MonoBehaviour
         else
         {
             Mensaje("No es la palabra correcta");
-            GestorSonido.Efecto("tablero_error");
+            GestorSonido.Efecto("panel_error");
             escrito = "";
         }
     }
@@ -163,11 +163,14 @@ public class PanelPalabra : MonoBehaviour
         sEscrito = new GUIStyle(sLetra) { fontSize = 40 }; sEscrito.normal.textColor = new Color(1f, 0.95f, 0.8f);
         sTitulo = new GUIStyle(sLetra) { fontSize = 24 }; sTitulo.normal.textColor = new Color(1f, 0.9f, 0.7f);
         sAyuda = new GUIStyle(sLetra) { fontSize = 14, fontStyle = FontStyle.Normal };
+        FuentesJuego.Usar(sTitulo, FuentesJuego.Tipo.Subtitulo);
+        FuentesJuego.Usar(sEscrito, FuentesJuego.Tipo.Subtitulo);
+        FuentesJuego.Usar(sLetra, FuentesJuego.Tipo.Texto); FuentesJuego.Usar(sLetraSel, FuentesJuego.Tipo.Texto); FuentesJuego.Usar(sAyuda, FuentesJuego.Tipo.Texto);
     }
 
     void OnGUI()
     {
-        if (mostrarAviso) UIJuego.Aviso("Presiona  E  para usar el panel");
+        if (mostrarAviso) UIJuego.Aviso("Presiona  A  para usar el panel");
         if (Time.time - tiempoMensaje < 2.5f && !string.IsNullOrEmpty(mensaje))
             UIJuego.Aviso(mensaje);
         if (!activo) return;
@@ -196,6 +199,6 @@ public class PanelPalabra : MonoBehaviour
             GUI.Label(celda, t, sel ? sLetraSel : sLetra);
         }
         GUI.Label(new Rect(r.x, r.y + h - 34, w, 24),
-            "Escribe con el teclado · Retroceso borra · Enter comprueba · Esc sale   |   Control: joystick + A", sAyuda);
+            "Joystick: elegir letra  ·  A: escribir  ·  B: salir", sAyuda);
     }
 }

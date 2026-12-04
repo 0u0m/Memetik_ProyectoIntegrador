@@ -95,7 +95,7 @@ public class PistaHada : MonoBehaviour
         hada.Guiar(destino, duracionGuia);
         mensaje = texto;
         mensajeHasta = Time.time + duracionMensaje;
-        GestorSonido.Efecto("hada_aparece", 0.5f);
+        GestorSonido.Efecto("nix_pista", 0.6f);
         return true;
     }
 
@@ -160,7 +160,8 @@ public class PistaHada : MonoBehaviour
             sTexto.normal.textColor = new Color(0.95f, 0.95f, 1f);
         }
         float h = Screen.height;
-        sNombre.fontSize = (int)(h / 40); sTexto.fontSize = (int)(h / 40);
+        FuentesJuego.Usar(sNombre, FuentesJuego.Tipo.Titulo); FuentesJuego.Usar(sTexto, FuentesJuego.Tipo.Texto);
+        sNombre.fontSize = FuentesJuego.Tam((int)(h / 40), FuentesJuego.Tipo.Titulo); sTexto.fontSize = (int)(h / 40);
         float k = Mathf.Clamp01((mensajeHasta - Time.time) / 0.5f);   // se desvanece al final
         float w = Mathf.Min(h * 1.1f, Screen.width - 40), alto = h * 0.075f;
         var r = new Rect((Screen.width - w) * 0.5f, h * 0.12f, w, alto);

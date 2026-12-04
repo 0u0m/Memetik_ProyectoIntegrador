@@ -41066,7 +41066,7 @@ Transform:
   m_GameObject: {fileID: 81402949}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 554.8, y: 28.11817, z: 635.9}
+  m_LocalPosition: {x: 546.2125, y: 25.119404, z: 629.6123}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -235348,6 +235348,15 @@ MonoBehaviour:
   - "Pero ten cuidado, porque cuando amanezca, quedar\xE1s atrapado aqu\xED para
     siempre."
   - "\xA1Apres\xFArate! La noche est\xE1 por terminar..."
+  nombreProta: Jules
+  lineasProta:
+  - "...\xBFQu\xE9 pas\xF3?"
+  - "\xBFD\xF3nde estoy? Esto no es mi cuarto..."
+  - "\xBFQu\xE9 hago aqu\xED?"
+  hada: {fileID: 0}
+  duracionLlegada: 1.6
+  brilloAlHablar: 0.8
+  volumenVoz: 0.35
 --- !u!114 &543368398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -341443,7 +341452,7 @@ Transform:
   m_GameObject: {fileID: 772669505}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 560.9, y: 28.11817, z: 409.2}
+  m_LocalPosition: {x: 571.38477, y: 25.119404, z: 411.03024}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -570434,6 +570443,17 @@ MonoBehaviour:
   - {fileID: 8300000, guid: c70b5b833ac70664eaf7b7e280c3df65, type: 3}
   - {fileID: 8300000, guid: cfdbcaae1a8030b45b7d00184396b9f0, type: 3}
   - {fileID: 8300000, guid: b173bad5ff3d32c4f9f072b090f0dba8, type: 3}
+  - {fileID: 8300000, guid: 46f271756984ca146be977fb9f403e8b, type: 3}
+  - {fileID: 8300000, guid: 4986030c2d05e53429bcdb610419c68b, type: 3}
+  - {fileID: 8300000, guid: 55540759c7a92a24b975306fe96351c6, type: 3}
+  - {fileID: 8300000, guid: 203f295649491a749b6f193db69e317b, type: 3}
+  - {fileID: 8300000, guid: 894df1636c9240849a8d0f1053ee6304, type: 3}
+  - {fileID: 8300000, guid: 25052cf406165604fa2ea667ec85c3f9, type: 3}
+  - {fileID: 8300000, guid: d9011e655f80f764a884ea7ce5d1a6e8, type: 3}
+  - {fileID: 8300000, guid: 1f3d64d05767fa84b88cc38e45e4cac8, type: 3}
+  - {fileID: 8300000, guid: 318ee1950465e614d949508026f01073, type: 3}
+  - {fileID: 8300000, guid: 2c6afe55862ee3b4492afafeabdcf71e, type: 3}
+  - {fileID: 8300000, guid: a6ce794941d32d541ae7d5bd78f1bc68, type: 3}
   volumenEfectos: 0.9
 --- !u!4 &1305023687
 Transform:
@@ -592303,7 +592323,7 @@ MonoBehaviour:
   cantidadBorde: 0.45
   originales:
   - material: {fileID: 2100000, guid: ffaa47e4ff892e3489d40ac3ec21f0ec, type: 2}
-    rimColor: {r: 0.8, g: 0.6, b: 0.39999288, a: 1}
+    rimColor: {r: 0.8, g: 0.6, b: 0.39999172, a: 1}
     rimAmount: 0.15
   - material: {fileID: 2100000, guid: 7aae53e489aad864e94391f42ddbb4b5, type: 2}
     rimColor: {r: 0.65, g: 0.9, b: 0.5499999, a: 1}
@@ -611758,7 +611778,7 @@ Transform:
   m_GameObject: {fileID: 1396139160}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 701.3119, y: 28.11817, z: 607.6215}
+  m_LocalPosition: {x: 690.84406, y: 25.119404, z: 609.54614}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -664299,6 +664319,9 @@ MonoBehaviour:
   cierreAntesDelFinal: 3.2
   tiempoDormido: 1.3
   reproducir: 1
+  sonido: {fileID: 8300000, guid: 6a6551e33206c3748ba486faee517662, type: 3}
+  sonidoDespertar: {fileID: 8300000, guid: 44f11c536c876db49ad8d34947917d76, type: 3}
+  volumenIntro: 0.9
 --- !u!4 &1506398121
 Transform:
   m_ObjectHideFlags: 0
@@ -809163,6 +809186,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1890729632}
   - component: {fileID: 1890729631}
+  - component: {fileID: 1890729633}
   m_Layer: 0
   m_Name: Interfaz
   m_TagString: Untagged
@@ -809197,6 +809221,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1890729633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1890729630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f9bca29906e574d97d309c80f9bf2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FuentesJuego
+  titulos: {fileID: 12800000, guid: 3a2aad602fe5b4d4bb4bd2cbf29f02a2, type: 3}
+  subtitulos: {fileID: 12800000, guid: 0177295a3f07e3a4ea62939255042e21, type: 3}
+  texto: {fileID: 12800000, guid: 564b00e4c529d094f8ee86f17cfe2fdb, type: 3}
+  notas: {fileID: 12800000, guid: fca9aa4bd8aa6b449a8f12d40eca3227, type: 3}
+  escalaManuscrita: 1.25
 --- !u!1 &1891015863
 GameObject:
   m_ObjectHideFlags: 0

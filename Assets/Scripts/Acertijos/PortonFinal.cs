@@ -82,6 +82,7 @@ void Awake()
         if (Abierto) return;
         Abierto = true;
         GestorSonido.Final();
+        GestorSonido.Efecto("porton_abrir", 0.9f);
         StartCoroutine(Abrir());
     }
 

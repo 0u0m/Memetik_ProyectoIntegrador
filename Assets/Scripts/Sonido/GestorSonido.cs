@@ -26,7 +26,7 @@ public class GestorSonido : MonoBehaviour
     public AudioClip[] efectos;
     [Range(0f, 1f)] public float volumenEfectos = 0.9f;
 
-    AudioSource noche, amanecer, musA, musB, sfx;
+    AudioSource noche, amanecer, musA, musB, sfx, ui;
     readonly Dictionary<string, AudioClip> mapa = new Dictionary<string, AudioClip>();
     float mezclaAmanecer;      // 0 = noche, 1 = hora dorada
     bool enFinal;
@@ -46,6 +46,7 @@ public class GestorSonido : MonoBehaviour
         noche = Fuente(true); amanecer = Fuente(true);
         musA = Fuente(false); musB = Fuente(false);
         sfx = Fuente(false);
+        ui = Fuente(false); ui.ignoreListenerPause = true;   // suena aunque el juego este en pausa
     }
 
     void Start()
@@ -120,6 +121,14 @@ public class GestorSonido : MonoBehaviour
         if (!g.mapa.TryGetValue(nombre, out var clip)) return;
         g.sfx.pitch = 1f + (variarTono > 0f ? Random.Range(-variarTono, variarTono) : 0f);
         g.sfx.PlayOneShot(clip, volumen * g.volumenEfectos);
+    }
+
+    /// <summary>Sonidos del menu y del diario: se escuchan aunque el juego este en pausa.</summary>
+    public static void UI(string nombre, float volumen = 1f)
+    {
+        var g = Instancia; if (g == null) return;
+        if (!g.mapa.TryGetValue(nombre, out var clip)) return;
+        g.ui.PlayOneShot(clip, volumen * g.volumenEfectos);
     }
 
     /// <summary>Elige al azar entre varios efectos (por ejemplo, variantes de un clic).</summary>

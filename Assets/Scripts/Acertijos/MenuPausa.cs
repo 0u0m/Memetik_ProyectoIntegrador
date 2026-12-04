@@ -123,7 +123,7 @@ public class MenuPausa : MonoBehaviour
         pantalla = Pantalla.Menu; sel = 0; confirmar = -1;
         Time.timeScale = 0f;
         AudioListener.pause = true;
-        GestorSonido.Efecto("panel_tecla", 0.6f);
+        GestorSonido.UI("menu_abrir", 0.7f);
     }
 
     void AbrirDiario(bool desdeMenu)
@@ -133,7 +133,7 @@ public class MenuPausa : MonoBehaviour
         pantalla = Pantalla.Diario;
         selNota = 0;
         for (int i = 0; i < notas.Count; i++) if (notas[i].Recogida) { selNota = i; }
-        if (!desdeMenu) GestorSonido.Efecto("nota_recoger", 0.5f);
+        GestorSonido.UI("diario_hoja", 0.8f);
     }
 
     void Cerrar()
@@ -142,22 +142,25 @@ public class MenuPausa : MonoBehaviour
         Time.timeScale = 1f;
         AudioListener.pause = false;
         liberarEnFrame = Time.frameCount + 1;
+        GestorSonido.UI("menu_cerrar", 0.6f);
     }
 
     // ---------------- menu ----------------
     void ControlMenu()
     {
         var d = EntradaJugador.DireccionBajada;
-        if (d.y != 0) { sel = (sel - d.y + opciones.Length) % opciones.Length; confirmar = -1; }
+        if (d.y != 0) { sel = (sel - d.y + opciones.Length) % opciones.Length; confirmar = -1; GestorSonido.UI("ui_mover", 0.5f); }
 
         if (d.x != 0)
         {
+            if (opciones[sel] == "Volumen" || opciones[sel] == "Sensibilidad") GestorSonido.UI("ui_mover", 0.5f);
             if (opciones[sel] == "Volumen") { OpcionesJuego.Volumen = Mathf.Round((OpcionesJuego.Volumen + d.x * 0.1f) * 10f) / 10f; AplicarOpciones(); }
             if (opciones[sel] == "Sensibilidad") { OpcionesJuego.Sensibilidad = Mathf.Round((OpcionesJuego.Sensibilidad + d.x * 0.1f) * 10f) / 10f; AplicarOpciones(); }
         }
 
         if (EntradaJugador.Cancelar || EntradaJugador.Pausa) { Cerrar(); return; }
         if (!EntradaJugador.Interactuar) return;
+        GestorSonido.UI("ui_aceptar", 0.6f);
 
         switch (opciones[sel])
         {
@@ -188,12 +191,12 @@ public class MenuPausa : MonoBehaviour
     void ControlDiario()
     {
         var d = EntradaJugador.DireccionBajada;
-        if (d.x != 0) { pestana = d.x > 0 ? 1 : 0; GestorSonido.Efecto("panel_tecla", 0.4f); }
-        if (pestana == 0 && d.y != 0 && notas.Count > 0) selNota = (selNota - d.y + notas.Count) % notas.Count;
+        if (d.x != 0) { int antes = pestana; pestana = d.x > 0 ? 1 : 0; if (pestana != antes) GestorSonido.UI("diario_hoja", 0.6f); }
+        if (pestana == 0 && d.y != 0 && notas.Count > 0) { selNota = (selNota - d.y + notas.Count) % notas.Count; GestorSonido.UI("ui_mover", 0.5f); }
 
         bool salir = EntradaJugador.Cancelar || EntradaJugador.Notas || (!diarioDesdeMenu && EntradaJugador.Pausa);
         if (!salir) return;
-        if (diarioDesdeMenu) { pantalla = Pantalla.Menu; return; }
+        if (diarioDesdeMenu) { pantalla = Pantalla.Menu; GestorSonido.UI("ui_mover", 0.5f); return; }
         Cerrar();
     }
 
@@ -221,6 +224,12 @@ public class MenuPausa : MonoBehaviour
         sObjetivo.normal.textColor = new Color(1f, 0.93f, 0.75f, 0.95f);
         sMapa = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
         sMapa.normal.textColor = new Color(0.25f, 0.18f, 0.12f);
+
+        // tipografias del juego
+        FuentesJuego.Usar(sTitulo, FuentesJuego.Tipo.Titulo);
+        foreach (var s in new[] { sOpcion, sOpcionSel, sChico, sLista, sListaSel, sContador, sObjetivo, sMapa }) FuentesJuego.Usar(s, FuentesJuego.Tipo.Texto);
+        FuentesJuego.Usar(sLetras, FuentesJuego.Tipo.Subtitulo);
+        FuentesJuego.Usar(sTexto, FuentesJuego.Tipo.Nota);
     }
 
     GUIStyle sMapa;
@@ -232,8 +241,8 @@ public class MenuPausa : MonoBehaviour
         if (px == null) return;
         Estilos();
         float h = Screen.height;
-        sTitulo.fontSize = (int)(h / 16); sOpcion.fontSize = sOpcionSel.fontSize = (int)(h / 30);
-        sChico.fontSize = (int)(h / 48); sTexto.fontSize = (int)(h / 38); sLetras.fontSize = (int)(h / 22);
+        sTitulo.fontSize = FuentesJuego.Tam((int)(h / 16), FuentesJuego.Tipo.Titulo); sOpcion.fontSize = sOpcionSel.fontSize = (int)(h / 30);
+        sChico.fontSize = (int)(h / 48); sTexto.fontSize = FuentesJuego.Tam((int)(h / 38), FuentesJuego.Tipo.Nota); sLetras.fontSize = (int)(h / 22);
         sLista.fontSize = sListaSel.fontSize = (int)(h / 36); sContador.fontSize = (int)(h / 40);
         sObjetivo.fontSize = (int)(h / 42); sMapa.fontSize = (int)(h / 50);
 

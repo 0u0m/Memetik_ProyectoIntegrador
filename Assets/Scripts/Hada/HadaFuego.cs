@@ -28,6 +28,9 @@ public class HadaFuego : MonoBehaviour
     [Tooltip("Que tanto parpadea la luz (0 = nada)")]
     [Range(0f, 1f)] public float parpadeo = 0.25f;
     public float velocidadParpadeo = 9f;
+    // brillo de mas (lo usa DialogoHada para que Nix "hable" con su luz)
+    [HideInInspector] public float brilloExtra;
+
 
     Vector3 posBase, velSeguir;
     float intensidadBase, semilla;
@@ -115,7 +118,7 @@ public class HadaFuego : MonoBehaviour
         if (luz != null)
         {
             float n = Mathf.PerlinNoise(t * velocidadParpadeo, 5.1f);
-            luz.intensity = intensidadBase * (1f + (n - 0.5f) * 2f * parpadeo);
+            luz.intensity = intensidadBase * (1f + (n - 0.5f) * 2f * parpadeo) * (1f + brilloExtra);
         }
     }
 }

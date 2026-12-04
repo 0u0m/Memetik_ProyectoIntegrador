@@ -40,6 +40,7 @@ public class PortalFin : MonoBehaviour
     IEnumerator Final()
     {
         Terminado = true;
+        GestorSonido.Efecto("portal_cruzar", 0.9f);
         jugador.bloqueado = true;
         UIJuego.ocupadoPor = this;
         float vol0 = AudioListener.volume;
@@ -120,6 +121,8 @@ public class PortalFin : MonoBehaviour
         var medio = new GUIStyle(grande) { fontSize = (int)(h / 32), fontStyle = FontStyle.Normal };
         var chico = new GUIStyle(medio) { fontSize = (int)(h / 45) };
         grande.normal.textColor = medio.normal.textColor = chico.normal.textColor = Color.white;
+        FuentesJuego.Usar(grande, FuentesJuego.Tipo.Titulo); grande.fontSize = FuentesJuego.Tam(grande.fontSize, FuentesJuego.Tipo.Titulo);
+        FuentesJuego.Usar(medio, FuentesJuego.Tipo.Texto); FuentesJuego.Usar(chico, FuentesJuego.Tipo.Texto);
 
         GUI.color = new Color(1, 1, 1, texto);
         GUI.Label(new Rect(0, h * 0.30f, Screen.width, h * 0.18f), titulo, grande);

@@ -142,11 +142,11 @@ public class NotaColgante : MonoBehaviour
 
     void OnGUI()
     {
-        if (mostrarAviso) UIJuego.Aviso("Presiona  E  para recoger la nota");
+        if (mostrarAviso) UIJuego.Aviso("Presiona  A  para recoger la nota");
         if (leyendo)
         {
             UIJuego.Panel(titulo, texto);
-            UIJuego.Ayuda("E o X: guardar la nota");
+            UIJuego.Ayuda("A o B: guardar la nota");
         }
     }
 }

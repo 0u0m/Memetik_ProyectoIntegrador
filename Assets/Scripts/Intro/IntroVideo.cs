@@ -15,6 +15,14 @@ public class IntroVideo : MonoBehaviour
     [Tooltip("Desactivar para probar el juego sin ver la intro")]
     public bool reproducir = true;
 
+    [Header("Sonido")]
+    [Tooltip("Pista sincronizada con el video (pasos, puerta, caida, transporte)")]
+    public AudioClip sonido;
+    [Tooltip("Jules respira de golpe al abrir los ojos en el pueblo")]
+    public AudioClip sonidoDespertar;
+    [Range(0f, 1f)] public float volumenIntro = 0.9f;
+    AudioSource fuenteIntro, fuenteDespertar;
+
     public static bool EnIntro { get; private set; }
 
     VideoPlayer vp;
@@ -55,13 +63,16 @@ public class IntroVideo : MonoBehaviour
         mostrarVideo = true;
         apertura = 1f;
         vp.Play();
+        // el pueblo esta en silencio (AudioListener.volume = 0), estas fuentes lo ignoran
+        fuenteIntro = NuevaFuente(); fuenteDespertar = NuevaFuente();
+        if (sonido != null) { fuenteIntro.clip = sonido; fuenteIntro.volume = volumenIntro * OpcionesJuego.Volumen; fuenteIntro.Play(); }
 
         // esperar hasta el momento de cerrar los ojos (o que lo salten)
         float largo = (float)video.length;
         while (!saltar && vp.time < largo - cierreAntesDelFinal && (vp.isPlaying || vp.time < 0.1f))
             yield return null;
 
-        if (saltar) yield return Animar(apertura, 0f, 0.5f);
+        if (saltar) { StartCoroutine(BajarIntro(0.5f)); yield return Animar(apertura, 0f, 0.5f); }
         else
         {
             // parpados pesados: casi se duerme, abre, y se cierra del todo
@@ -79,6 +90,7 @@ public class IntroVideo : MonoBehaviour
 
         // despertar en el pueblo: parpadeos al abrir y el sonido vuelve
         StartCoroutine(SubirSonido(3f));
+        if (sonidoDespertar != null) fuenteDespertar.PlayOneShot(sonidoDespertar, volumenIntro * OpcionesJuego.Volumen);
         yield return Animar(0f, 0.35f, 0.7f);
         yield return Animar(0.35f, 0.1f, 0.3f);
         yield return Animar(0.1f, 0.7f, 0.6f);
@@ -98,6 +110,22 @@ public class IntroVideo : MonoBehaviour
         apertura = a;
     }
 
+    AudioSource NuevaFuente()
+    {
+        var s = gameObject.AddComponent<AudioSource>();
+        s.playOnAwake = false; s.spatialBlend = 0f;
+        s.ignoreListenerVolume = true; s.ignoreListenerPause = true;
+        return s;
+    }
+
+    IEnumerator BajarIntro(float dur)
+    {
+        if (fuenteIntro == null) yield break;
+        float v0 = fuenteIntro.volume;
+        for (float t = 0; t < dur; t += Time.deltaTime) { fuenteIntro.volume = Mathf.Lerp(v0, 0f, t / dur); yield return null; }
+        fuenteIntro.Stop();
+    }
+
     IEnumerator SubirSonido(float dur)
     {
         for (float t = 0; t < dur; t += Time.deltaTime)
@@ -113,6 +141,17 @@ public class IntroVideo : MonoBehaviour
         if (mostrarVideo && !saltar && vp != null && vp.isPlaying && EntradaJugador.Cancelar)
             saltar = true;
     }
+
+    void LateUpdate()
+    {
+        // mantener la pista pegada al video (si se desfasa mas de 0.12 s, se acomoda)
+        if (mostrarVideo && !saltar && fuenteIntro != null && fuenteIntro.isPlaying && vp != null && vp.isPlaying)
+        {
+            float tv = (float)vp.time;
+            if (tv < fuenteIntro.clip.length && Mathf.Abs(fuenteIntro.time - tv) > 0.12f) fuenteIntro.time = tv;
+        }
+    }
+
 
     void Terminar()
     {
@@ -144,7 +183,7 @@ public class IntroVideo : MonoBehaviour
             {
                 var estilo = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.LowerRight, fontSize = Mathf.Max(12, Screen.height / 45) };
                 estilo.normal.textColor = new Color(1, 1, 1, 0.45f);
-                GUI.Label(new Rect(0, 0, Screen.width - 20, Screen.height - 14), "X  saltar", estilo);
+                GUI.Label(new Rect(0, 0, Screen.width - 20, Screen.height - 14), "B  saltar", FuentesJuego.Usar(estilo, FuentesJuego.Tipo.Texto));
             }
         }
         DibujarParpados();

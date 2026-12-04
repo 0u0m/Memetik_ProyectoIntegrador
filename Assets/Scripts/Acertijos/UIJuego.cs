@@ -29,6 +29,13 @@ public static class UIJuego
         dialogoTexto = new GUIStyle(GUI.skin.label) { fontSize = 22, wordWrap = true, alignment = TextAnchor.UpperLeft, richText = true };
         dialogoTexto.normal.textColor = new Color(0.95f, 0.95f, 1f);
         dialogoSeguir = new GUIStyle(ayuda) { fontSize = 15, alignment = TextAnchor.LowerRight };
+
+        // tipografias del juego (FuentesJuego, en el objeto Interfaz)
+        var T = FuentesJuego.Tipo.Texto;
+        FuentesJuego.Usar(aviso, T); FuentesJuego.Usar(ayuda, T); FuentesJuego.Usar(dialogoTexto, T); FuentesJuego.Usar(dialogoSeguir, T);
+        FuentesJuego.Usar(panelTitulo, FuentesJuego.Tipo.Subtitulo);
+        FuentesJuego.Usar(panelTexto, FuentesJuego.Tipo.Nota); panelTexto.fontSize = FuentesJuego.Tam(panelTexto.fontSize, FuentesJuego.Tipo.Nota);
+        FuentesJuego.Usar(dialogoNombre, FuentesJuego.Tipo.Titulo); dialogoNombre.fontSize = FuentesJuego.Tam(dialogoNombre.fontSize, FuentesJuego.Tipo.Titulo);
     }
 
     public static void Aviso(string texto)
@@ -59,6 +66,15 @@ public static class UIJuego
 
 
 /// <summary>Cuadro de dialogo abajo de la pantalla (nombre + texto + indicacion para seguir).</summary>
+    public static void Dialogo(string nombre, string texto, string seguir, Color colorNombre)
+    {
+        Estilos();
+        var antes = dialogoNombre.normal.textColor;
+        dialogoNombre.normal.textColor = colorNombre;
+        Dialogo(nombre, texto, seguir);
+        dialogoNombre.normal.textColor = antes;
+    }
+
     public static void Dialogo(string nombre, string texto, string seguir)
     {
         Estilos();
