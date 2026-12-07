@@ -89,6 +89,13 @@ public class PistaHada : MonoBehaviour
         ultimoAvance = Time.time;
     }
 
+    /// <summary>Nix dice algo arriba de la pantalla (lo usan los fantasmas, por ejemplo).</summary>
+    public void Decir(string texto)
+    {
+        mensaje = texto;
+        mensajeHasta = Time.time + duracionMensaje;
+    }
+
     bool DarPista()
     {
         if (!Objetivo(out Vector3 destino, out string texto)) return false;
@@ -131,6 +138,10 @@ public class PistaHada : MonoBehaviour
                 AcertijoSombra sombra = null;
                 foreach (var s in FindObjectsByType<AcertijoSombra>(FindObjectsSortMode.None)) if (s.nota == n && !s.Resuelto) sombra = s;
                 if (sombra != null) { Probar(Centro(sombra), "Esas piezas viejas junto al farol esconden algo... mira su sombra."); continue; }
+                // la nota la guarda la mesa de quinques de colores
+                AcertijoColores colores = null;
+                foreach (var c in FindObjectsByType<AcertijoColores>(FindObjectsSortMode.None)) if (c.nota == n && !c.Resuelto) colores = c;
+                if (colores != null) { Probar(colores.transform.position, "Esos quinqués de colores cantan una canción... repítela y verás."); continue; }
                 // la nota sigue en su jaula: llevarte al tablero que la libera
                 AcertijoTablero tab = null; float dt = float.MaxValue; Vector3 cn = Centro(n);
                 foreach (var t in tableros)

@@ -57,6 +57,14 @@ public class NotaColgante : MonoBehaviour
         StartCoroutine(Caer());
     }
 
+    /// <summary>Libera la nota sin que caiga: se queda flotando donde esta, lista para recogerse.</summary>
+    public void LiberarEnSuSitio()
+    {
+        if (Liberada) return;
+        Soltar();
+    }
+
+
     IEnumerator Caer()
     {
         // La nota puede traer el pivote lejos (en el FBX quedo en la base del poste).
